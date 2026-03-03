@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Mumbai Cracked Server</title>
+    <style>
+        :root { --primary: #00ff41; --dark: #0a0a0a; --card: #161616; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--dark); color: white; text-align: center; margin: 0; }
+        
+        /* Header Section */
+        header {
+            background: linear-gradient(45deg, #000000cc, #00000088), url('https://wallpaperaccess.com/full/1154563.jpg');
+            background-size: cover; background-position: center;
+            padding: 100px 20px; border-bottom: 4px solid var(--primary);
+        }
+
+        .badge {
+            background: var(--primary); color: black; padding: 5px 15px;
+            border-radius: 20px; font-weight: bold; font-size: 12px; text-transform: uppercase;
+        }
+
+        .status-card {
+            background: var(--card); display: inline-block; padding: 20px;
+            border-radius: 15px; margin-top: 20px; border: 1px solid #333;
+        }
+
+        .ip-display {
+            font-size: 28px; color: var(--primary); font-family: 'Courier New', monospace;
+            margin: 15px 0; letter-spacing: 2px; cursor: pointer;
+        }
+
+        .info-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px; max-width: 800px; margin: 40px auto; padding: 0 20px;
+        }
+
+        .info-item { background: var(--card); padding: 20px; border-radius: 10px; border-top: 3px solid var(--primary); }
+        
+        .btn-discord {
+            background: #5865F2; color: white; padding: 15px 40px;
+            text-decoration: none; border-radius: 30px; display: inline-block;
+            font-weight: bold; transition: 0.3s;
+        }
+        .btn-discord:hover { transform: scale(1.05); box-shadow: 0 0 20px #5865f266; }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="badge">Cracked (TLauncher) Allowed</span>
+    <h1>⚡ Mumbai 24/7 Survival ⚡</h1>
+    <p>Low Ping | No Lag | 12GB RAM</p>
+    
+    <div class="status-card">
+        <div id="live-status">🔴 Server Loading...</div>
+        <div class="ip-display" onclick="copyIP()" title="Click to Copy">PLAY.MYSERVER.COM</div>
+        <small>(Click IP to Copy)</small>
+    </div>
+</header>
+
+<div class="info-grid">
+    <div class="info-item">
+        <h3>📍 Location</h3>
+        <p>Mumbai, India<br><strong>5-20ms Ping</strong></p>
+    </div>
+    <div class="info-item">
+        <h3>🕒 Uptime</h3>
+        <p>24/7 Online<br><strong>No Downtime</strong></p>
+    </div>
+    <div class="info-item">
+        <h3>🔓 Version</h3>
+        <p>1.20.x - 1.21.x<br><strong>Cracked & Premium</strong></p>
+    </div>
+</div>
+
+<a href="https://discord.gg/yourlink" class="btn-discord">Join Our Discord Community</a>
+
+<script>
+    const SERVER_IP = "play.hypixel.net"; // APNA IP YAHAN DALEIN
+
+    function copyIP() {
+        navigator.clipboard.writeText(SERVER_IP);
+        alert("IP Copy Ho Gaya! Ab Minecraft mein paste karein.");
+    }
+
+    async function checkServer() {
+        try {
+            const res = await fetch(`https://api.mcsrvstat.us/2/${SERVER_IP}`);
+            const data = await res.json();
+            const statusDiv = document.getElementById('live-status');
+            
+            if(data.online) {
+                statusDiv.innerHTML = `<span style="color:var(--primary)">● ONLINE</span> — ${data.players.online} Players Playing`;
+            } else {
+                statusDiv.innerHTML = `<span style="color:#ff4444">● OFFLINE</span> — Server is Sleeping`;
+            }
+        } catch(e) { console.log("API Error"); }
+    }
+    checkServer();
+    setInterval(checkServer, 30000);
+</script>
+
+</body>
+</html>
